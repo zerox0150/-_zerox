@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>سوقنا - منصة التسوق العربية</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="logo-animation">
+                <i class="fas fa-store"></i>
+            </div>
+            <h2>سوقنا</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة الترحيب -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <div class="welcome-logo">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1>سوقنا</h1>
+            <p>منصة التسوق العربية الأولى</p>
+            <div class="welcome-features">
+                <div class="feature">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>آلاف المنتجات</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <span>توصيل سريع</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>دفع آمن</span>
+                </div>
+            </div>
+            <button class="btn-primary" id="getStartedBtn">
+                ابدأ الآن
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button class="back-btn" id="backToWelcome">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <h2>تسجيل الدخول</h2>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">دخول</button>
+                <button class="auth-tab" data-tab="register">إنشاء حساب</button>
+            </div>
+
+            <div class="auth-forms">
+                <!-- نموذج تسجيل الدخول -->
+                <form class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label>اختر الدولة</label>
+                        <div class="country-selector">
+                            <select id="countrySelect" class="country-select">
+                                <option value="SA" data-code="+966" data-currency="SAR">🇸🇦 السعودية</option>
+                                <option value="EG" data-code="+20" data-currency="EGP">🇪🇬 مصر</option>
+                                <option value="AE" data-code="+971" data-currency="AED">🇦🇪 الإمارات</option>
+                                <option value="JO" data-code="+962" data-currency="JOD">🇯🇴 الأردن</option>
+                                <option value="KW" data-code="+965" data-currency="KWD">🇰🇼 الكويت</option>
+                                <option value="QA" data-code="+974" data-currency="QAR">🇶🇦 قطر</option>
+                                <option value="BH" data-code="+973" data-currency="BHD">🇧🇭 البحرين</option>
+                                <option value="OM" data-code="+968" data-currency="OMR">🇴🇲 عمان</option>
+                                <option value="IQ" data-code="+964" data-currency="IQD">🇮🇶 العراق</option>
+                                <option value="LB" data-code="+961" data-currency="LBP">🇱🇧 لبنان</option>
+                                <option value="LY" data-code="+218" data-currency="LYD">🇱🇾 ليبيا</option>
+                                <option value="PS" data-code="+970" data-currency="ILS">🇵🇸 فلسطين</option>
+                                <option value="SY" data-code="+963" data-currency="SYP">🇸🇾 سوريا</option>
+                                <option value="TN" data-code="+216" data-currency="TND">🇹🇳 تونس</option>
+                                <option value="DZ" data-code="+213" data-currency="DZD">🇩🇿 الجزائر</option>
+                                <option value="MA" data-code="+212" data-currency="MAD">🇲🇦 المغرب</option>
+                                <option value="SD" data-code="+249" data-currency="SDG">🇸🇩 السودان</option>
+                                <option value="YE" data-code="+967" data-currency="YER">🇾🇪 اليمن</option>
+                                <option value="SO" data-code="+252" data-currency="SOS">🇸🇴 الصومال</option>
+                                <option value="DJ" data-code="+253" data-currency="DJF">🇩🇯 جيبوتي</option>
+                                <option value="KM" data-code="+269" data-currency="KMF">🇰🇲 جزر القمر</option>
+                                <option value="MR" data-code="+222" data-currency="MRU">🇲🇷 موريتانيا</option>
+                            </select>
+                            <div class="country-code" id="countryCode">+966</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="phoneNumber" placeholder="أدخل رقم الهاتف" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="password-input">
+                            <input type="password" id="password" placeholder="أدخل كلمة المرور" class="form-input" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            تذكرني
+                        </label>
+                        <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-container terms-agreement">
+                            <input type="checkbox" id="acceptTermsLogin" required disabled>
+                            <span class="checkmark"></span>
+                            أوافق على <a href="#" id="viewTermsLinkLogin">الشروط والأحكام</a>
+                        </label>
+                    </div>
+
+
+                    
+                    <button type="submit" class="btn-primary full-width">
+                        تسجيل الدخول
+                    </button>
+                    
+                    <div class="social-login">
+                        <p>أو سجل الدخول بواسطة</p>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn google">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="social-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                                Facebook
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- نموذج إنشاء الحساب -->
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>اختر الدولة</label>
+                        <div class="country-selector">
+                            <select id="countrySelectRegister" class="country-select">
+                                <option value="SA" data-code="+966" data-currency="SAR">🇸🇦 السعودية</option>
+                                <option value="EG" data-code="+20" data-currency="EGP">🇪🇬 مصر</option>
+                                <option value="AE" data-code="+971" data-currency="AED">🇦🇪 الإمارات</option>
+                                <option value="JO" data-code="+962" data-currency="JOD">🇯🇴 الأردن</option>
+                                <option value="KW" data-code="+965" data-currency="KWD">🇰🇼 الكويت</option>
+                                <option value="QA" data-code="+974" data-currency="QAR">🇶🇦 قطر</option>
+                                <option value="BH" data-code="+973" data-currency="BHD">🇧🇭 البحرين</option>
+                                <option value="OM" data-code="+968" data-currency="OMR">🇴🇲 عمان</option>
+                                <option value="IQ" data-code="+964" data-currency="IQD">🇮🇶 العراق</option>
+                                <option value="LB" data-code="+961" data-currency="LBP">🇱🇧 لبنان</option>
+                                <option value="LY" data-code="+218" data-currency="LYD">🇱🇾 ليبيا</option>
+                                <option value="PS" data-code="+970" data-currency="ILS">🇵🇸 فلسطين</option>
+                                <option value="SY" data-code="+963" data-currency="SYP">🇸🇾 سوريا</option>
+                                <option value="TN" data-code="+216" data-currency="TND">🇹🇳 تونس</option>
+                                <option value="DZ" data-code="+213" data-currency="DZD">🇩🇿 الجزائر</option>
+                                <option value="MA" data-code="+212" data-currency="MAD">🇲🇦 المغرب</option>
+                                <option value="SD" data-code="+249" data-currency="SDG">🇸🇩 السودان</option>
+                                <option value="YE" data-code="+967" data-currency="YER">🇾🇪 اليمن</option>
+                                <option value="SO" data-code="+252" data-currency="SOS">🇸🇴 الصومال</option>
+                                <option value="DJ" data-code="+253" data-currency="DJF">🇩🇯 جيبوتي</option>
+                                <option value="KM" data-code="+269" data-currency="KMF">🇰🇲 جزر القمر</option>
+                                <option value="MR" data-code="+222" data-currency="MRU">🇲🇷 موريتانيا</option>
+                            </select>
+                            <div class="country-code" id="countryCodeRegister">+966</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="phoneNumberRegister" placeholder="أدخل رقم الهاتف" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="password-input">
+                            <input type="password" id="passwordRegister" placeholder="أدخل كلمة المرور" class="form-input" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور" class="form-input" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-container terms-agreement">
+                            <input type="checkbox" id="acceptTermsRegister" required disabled>
+                            <span class="checkmark"></span>
+                            أوافق على <a href="#" id="viewTermsLink">الشروط والأحكام</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">
+                        إنشاء حساب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div class="app-container" id="appContainer">
+        <!-- شريط التنقل العلوي -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="location-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="userLocation">الرياض، السعودية</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="icon-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="icon-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                    <!-- زر الإعدادات الجديد -->
+                    <button class="icon-btn" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="search-bar" id="searchBar">
+                <div class="search-input-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="ابحث عن منتجات، تجار، أو فئات..." id="searchInput">
+                    <button class="search-filter-btn">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="app-main">
+            <!-- بانر البحث -->
+            <div class="search-banner" id="searchBanner">
+                <div class="banner-content">
+                    <h3>ابحث عن منتجاتك المفضلة</h3>
+                    <p>اكتشف آلاف المنتجات من أفضل التجار</p>
+                </div>
+            </div>
+
+            <!-- شريط الفئات -->
+            <section class="categories-section">
+                <div class="section-header">
+                    <h3>الفئات</h3>
+                    <button class="see-all-btn" id="allCategoriesBtn">عرض الكل</button>
+                </div>
+                <div class="categories-slider">
+                    <div class="category-card active" data-category="all">
+                        <div class="category-icon">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        <span>الكل</span>
+                    </div>
+                    <div class="category-card" data-category="electronics">
+                        <div class="category-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span>إلكترونيات</span>
+                    </div>
+                    <div class="category-card" data-category="fashion">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <span>أزياء</span>
+                    </div>
+                    <div class="category-card" data-category="home">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <span>منزل</span>
+                    </div>
+                    <div class="category-card" data-category="beauty">
+                        <div class="category-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <span>جمال</span>
+                    </div>
+                    <div class="category-card" data-category="sports">
+                        <div class="category-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <span>رياضة</span>
+                    </div>
+                    <div class="category-card" data-category="food">
+                        <div class="category-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <span>طعام</span>
+                    </div>
+                    <div class="category-card" data-category="toys">
+                        <div class="category-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <span>ألعاب</span>
+                    </div>
+
+                    <!--New categories-->
+                    <div class="category-card" data-category="pets">
+                        <div class="category-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <span>حيوانات</span>
+                    </div>
+                    <div class="category-card" data-category="shops">
+                        <div class="category-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <span>محلات</span>
+                    </div>
+                    <div class="category-card" data-category="books">
+                        <div class="category-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <span>كتب</span>
+                    </div>
+                    <div class="category-card" data-category="cars">
+                        <div class="category-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <span>سيارات</span>
+                    </div>
+                    <div class="category-card" data-category="motorcycles">
+                        <div class="category-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <span>دراجات نارية</span>
+                    </div>
+                    <div class="category-card" data-category="apps">
+                        <div class="category-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <span>تطبيقات</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- العروض المميزة -->
+            <section class="offers-section">
+                <div class="section-header">
+                    <h3>عروض مميزة</h3>
+                    <button class="see-all-btn" id="allOffersBtn">عرض الكل</button>
+                </div>
+                <div class="offers-slider">
+                    <div class="offer-card">
+                        <div class="offer-badge">خصم 30%</div>
+                        <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=300&h=200&fit=crop" alt="عروض الصيف">
+                        <div class="offer-info">
+                            <h4>عروض الصيف</h4>
+                            <p>خصومات تصل إلى 30% على جميع المنتجات</p>
+                            <button class="btn-small">تسوق الآن</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-badge">توصيل مجاني</div>
+                        <img src="https://images.unsplash.com/photo-1578916045372-f=auto&w=300&h=200&fit=crop" alt="توصيل مجاني">
+                        <div class="offer-info">
+                            <h4>توصيل مجاني</h4>
+                            <p>توصيل مجاني للطلبات فوق 200 ريال</p>
+                            <button class="btn-small">تسوق الآن</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-badge">جديد</div>
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&h=200&fit=crop" alt="مجموعة جديدة">
+                        <div class="offer-info">
+                            <h4>مجموعة جديدة</h4>
+                            <p>استكشف أحدث المنتجات هذا الموسم</p>
+                            <button class="btn-small">تسوق الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المنتجات -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h3>المنتجات</h3>
+                    <div class="sort-filter">
+                        <select id="sortSelect">
+                            <option value="recommended">موصى به</option>
+                            <option value="price-low">السعر: من الأقل إلى الأعلى</option>
+                            <option value="price-high">السعر: من الأعلى إلى الأقل</option>
+                            <option value="rating">التقييم</option>
+                            <option value="newest">الأحدث</option>
+                        </select>
+                        <button class="filter-btn" id="filterBtn">
+                            <i class="fas fa-filter"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- المنتجات ستضاف هنا عبر JavaScript -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="btn-secondary" id="loadMoreBtn">تحميل المزيد</button>
+                </div>
+            </section>
+
+            <!-- التجار المميزون -->
+            <section class="sellers-section">
+                <div class="section-header">
+                    <h3>التجار المميزون</h3>
+                    <button class="see-all-btn" id="allSellersBtn">عرض الكل</button>
+                </div>
+                <div class="sellers-grid">
+                    <!-- البائع الأول -->
+                    <div class="seller-card-new">
+                        <div class="tooltip-container" data-seller-id="seller1">
+                            <div class="tooltip" id="tooltip-seller1">
+                                <div class="profile">
+                                    <div class="user">
+                                        <div class="img platform-img">ا</div>
+                                        <div class="details">
+                                            <div class="name platform-name">متجر الأزياء الراقية</div>
+                                            <div class="username platform-username">@fashionstore</div>
+                                        </div>
+                                    </div>
+                                    <div class="about platform-stats">4.5 ⭐ | 1.2K متابع</div>
+                                </div>
+                            </div>
+                            <div class="seller-image-new">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face" alt="متجر الأزياء الراقية">
+                                <div class="seller-badge">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="seller-name">متجر الأزياء الراقية</div>
+                            <div class="social-icons" data-seller-platforms='{"instagram":{"name":"متجر الأزياء الراقية","username":"@fashionstore","followers":"1.2K","rating":"4.5","avatar":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"},"facebook":{"name":"Fashion Store","username":"@fashionstore.fb","followers":"950","rating":"4.3","avatar":"https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"},"youtube":{"name":"Fashion Channel","username":"@fashionchannel","followers":"5.3K","rating":"4.6","avatar":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"}}'>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon instagram-icon" href="#" data-platform="instagram" data-url="https://instagram.com/fashionstore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 448 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">Instagram</div>
+                                    </a>
+                                </div>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon facebook-icon" href="#" data-platform="facebook" data-url="https://facebook.com/fashionstore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 512 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.81 0-40.42 19.12-40.42 38.73V256h69.12l-11.02 71.69h-58.1V501C413.31 482.38 504 379.78 504 256z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">Facebook</div>
+                                    </a>
+                                </div>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon youtube-icon" href="#" data-platform="youtube" data-url="https://youtube.com/fashionstore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 576 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">YouTube</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- البائع الثاني -->
+                    <div class="seller-card-new">
+                        <div class="tooltip-container" data-seller-id="seller2">
+                            <div class="tooltip" id="tooltip-seller2">
+                                <div class="profile">
+                                    <div class="user">
+                                        <div class="img platform-img">ت</div>
+                                        <div class="details">
+                                            <div class="name platform-name">التقني المتقدم</div>
+                                            <div class="username platform-username">@techstore</div>
+                                        </div>
+                                    </div>
+                                    <div class="about platform-stats">5.0 ⭐ | 2.5K متابع</div>
+                                </div>
+                            </div>
+                            <div class="seller-image-new">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" alt="التقني المتقدم">
+                                <div class="seller-badge">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="seller-name">التقني المتقدم</div>
+                            <div class="social-icons" data-seller-platforms='{"instagram":{"name":"Tech Store","username":"@techstore","followers":"2.5K","rating":"4.8","avatar":"https://images.unsplash.com/photo-1539571696357-5a69c006b310?w=100&h=100&fit=crop&crop=face"},"facebook":{"name":"Tech Advanced","username":"@techadvanced","followers":"1.8K","rating":"4.6","avatar":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"},"youtube":{"name":"Tech Reviews","username":"@techreviews","followers":"8.2K","rating":"4.9","avatar":"https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"}}'>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon instagram-icon" href="#" data-platform="instagram" data-url="https://instagram.com/techstore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 448 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">Instagram</div>
+                                    </a>
+                                </div>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon facebook-icon" href="#" data-platform="facebook" data-url="https://facebook.com/techstore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 512 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.81 0-40.42 19.12-40.42 38.73V256h69.12l-11.02 71.69h-58.1V501C413.31 482.38 504 379.78 504 256z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">Facebook</div>
+                                    </a>
+                                </div>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon youtube-icon" href="#" data-platform="youtube" data-url="https://youtube.com/techstore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 576 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">YouTube</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- البائع الثالث -->
+                    <div class="seller-card-new">
+                        <div class="tooltip-container" data-seller-id="seller3">
+                            <div class="tooltip" id="tooltip-seller3">
+                                <div class="profile">
+                                    <div class="user">
+                                        <div class="img platform-img">ب</div>
+                                        <div class="details">
+                                            <div class="name platform-name">بيتك الجميل</div>
+                                            <div class="username platform-username">@homestore</div>
+                                        </div>
+                                    </div>
+                                    <div class="about platform-stats">4.0 ⭐ | 950 متابع</div>
+                                </div>
+                            </div>
+                            <div class="seller-image-new">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face" alt="بيتك الجميل">
+                                <div class="seller-badge">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="seller-name">بيتك الجميل</div>
+                            <div class="social-icons" data-seller-platforms='{"instagram":{"name":"Home Beautiful","username":"@homebeautiful","followers":"1.5K","rating":"4.2","avatar":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"},"facebook":{"name":"Your Beautiful Home","username":"@yourhomebeautiful","followers":"1.2K","rating":"4.0","avatar":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"},"youtube":{"name":"Home Decor Channel","username":"@homedecorchannel","followers":"3.8K","rating":"4.4","avatar":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"}}'>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon instagram-icon" href="#" data-platform="instagram" data-url="https://instagram.com/homestore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 448 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">Instagram</div>
+                                    </a>
+                                </div>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon facebook-icon" href="#" data-platform="facebook" data-url="">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 512 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.81 0-40.42 19.12-40.42 38.73V256h69.12l-11.02 71.69h-58.1V501C413.31 482.38 504 379.78 504 256z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">Facebook</div>
+                                    </a>
+                                </div>
+                                <div class="social-icon-wrapper">
+                                    <a class="social-icon youtube-icon" href="#" data-platform="youtube" data-url="https://youtube.com/homestore">
+                                        <div class="layer">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span class="svg-icon">
+                                                <svg fill="white" viewBox="0 0 576 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path></svg>
+                                            </span>
+                                        </div>
+                                        <div class="text">YouTube</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+    </div>
+
+    <!-- نافذة تفاصيل المنتج -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeProductModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>تفاصيل المنتج</h3>
+            </div>
+            <div class="modal-body">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="" alt="منتج" id="mainProductImage">
+                    </div>
+                    <div class="thumbnail-list" id="thumbnailList">
+                        <!-- الصور المصغرة ستضاف هنا -->
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <h2 id="productTitle">اسم المنتج</h2>
+                    <div class="product-rating">
+                        <div class="stars" id="productStars">
+                            <!-- النجوم ستضاف هنا -->
+                        </div>
+                        <span id="productRating">4.5</span>
+                        <span id="productReviews">(125 تقييم)</span>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="current-price" id="productPrice">250 ريال</span>
+                        <span class="original-price" id="productOriginalPrice">350 ريال</span>
+                        <span class="discount-badge" id="productDiscount">خصم 30%</span>
+                    </div>
+                    
+                    <div class="product-description">
+                        <p id="productDescription">وصف المنتج يظهر هنا. هذا المنتج عالي الجودة ومصنوع من أفضل المواد.</p>
+                    </div>
+                    
+                    <div class="product-options">
+                        <div class="option-group">
+                            <h4>اللون</h4>
+                            <div class="color-options" id="colorOptions">
+                                <!-- خيارات الألوان ستضاف هنا -->
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <h4>المقاس</h4>
+                            <div class="size-options" id="sizeOptions">
+                                <!-- خيارات المقاسات ستضاف هنا -->
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <h4>الكمية</h4>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" value="1" min="1" class="quantity-input" id="productQuantity">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-secondary" id="addToFavoritesBtn">
+                            <i class="fas fa-heart"></i>
+                            إضافة للمفضلة
+                        </button>
+                        <button class="btn-primary" id="addToCartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            إضافة للسلة
+                        </button>
+                    </div>
+                    
+                    <div class="seller-info">
+                        <div class="seller-card">
+                            <img src="" alt="تاجر" id="sellerImage">
+                            <div class="seller-details">
+                                <h4 id="sellerName">اسم المتجر</h4>
+                                <div class="seller-rating">
+                                    <div class="stars" id="sellerStars">
+                                        <!-- النجوم ستضاف هنا -->
+                                    </div>
+                                    <span id="sellerRating">4.5</span>
+                                </div>
+                            </div>
+                            <button class="btn-small" id="contactSellerBtn">
+                                <i class="fas fa-comment"></i>
+                                تواصل مع التاجر
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الرسائل -->
+    <div class="messages-modal" id="messagesModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeMessagesModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>الرسائل</h3>
+            </div>
+            <div class="modal-body">
+                <div class="messages-list">
+                    <div class="message-item active">
+                        <div class="message-avatar">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=50&h=50&fit=crop&crop=face" alt="مستخدم">
+                            <div class="online-indicator"></div>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <h4>اسم التاجر</h4>
+                                <span class="message-time">10:30 ص</span>
+                            </div>
+                            <p>مرحباً، كيف يمكنني مساعدتك؟</p>
+                        </div>
+                        <div class="message-badge">2</div>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" alt="مستخدم">
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <h4>خدمة العملاء</h4>
+                                <span class="message-time">أمس</span>
+                            </div>
+                            <p>شكراً لتواصلك معنا</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=40&h=40&fit=crop&crop=face" alt="مستخدم">
+                            <div>
+                                <h4>اسم التاجر</h4>
+                                <span class="online-status">متصل الآن</span>
+                            </div>
+                        </div>
+                        <button class="icon-btn">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <p>مرحباً، كيف يمكنني مساعدتك؟</p>
+                            <span class="message-time">10:30 ص</span>
+                        </div>
+                        <div class="message sent">
+                            <p>أريد الاستفسار عن المنتج</p>
+                            <span class="message-time">10:32 ص</span>
+                        </div>
+                        <div class="message received">
+                            <p>بالتأكيد، المنتج متوفر لدينا</p>
+                            <span class="message-time">10:33 ص</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <button class="icon-btn">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="text" placeholder="اكتب رسالتك...">
+                        <button class="icon-btn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <button class="icon-btn send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة السلة -->
+    <div class="cart-modal" id="cartModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeCartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>سلة المشتريات</h3>
+            </div>
+            <div class="modal-body">
+                <div class="currency-selector">
+                    <label>اختر عملتك:</label>
+                    <select id="currencySelect">
+                        <option value="SAR">ريال سعودي (SAR)</option>
+                        <option value="EGP">جنيه مصري (EGP)</option>
+                        <option value="AED">درهم إماراتي (AED)</option>
+                        <option value="JOD">دينار أردني (JOD)</option>
+                        <option value="KWD">دينار كويتي (KWD)</option>
+                        <option value="QAR">ريال قطري (QAR)</option>
+                        <option value="BHD">دينار بحريني (BHD)</option>
+                        <option value="OMR">ريال عماني (OMR)</option>
+                    </select>
+                </div>
+                
+                <div class="cart-items" id="cartItems">
+                    <!-- عناصر السلة ستضاف هنا عبر JavaScript -->
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>المجموع:</span>
+                        <span id="cartSubtotal">0 ريال</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>التوصيل:</span>
+                        <span id="cartShipping">مجاني</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>الإجمالي:</span>
+                        <span id="cartTotal">0 ريال</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary full-width" id="checkoutBtn">
+                    إتمام الطلب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div class="notifications-modal" id="notificationsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeNotificationsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>الإشعارات</h3>
+            </div>
+            <div class="modal-body">
+                <div class="notifications-list">
+                    <div class="notification-item unread">
+                        <div class="notification-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>تم إضافة منتج جديد</h4>
+                            <p>تم إضافة منتجات جديدة في فئة الإلكترونيات</p>
+                            <span class="notification-time">منذ 5 دقائق</span>
+                        </div>
+                    </div>
+                    <div class="notification-item unread">
+                        <div class="notification-icon">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>عرض خاص</h4>
+                            <p>خصم 30% على جميع منتجات الأزياء</p>
+                            <span class="notification-time">منذ ساعة</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>تم شحن طلبك</h4>
+                            <p>طلبك #12345 في طريقه إليك</p>
+                            <span class="notification-time">منذ يوم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الملف الشخصي -->
+    <div class="profile-modal" id="profileModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeProfileModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>حسابي</h3>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop&crop=face" alt="الملف الشخصي" id="profileAvatar">
+                        <button class="change-avatar-btn" id="changeAvatarBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <h4 id="profileName">اسم المستخدم</h4>
+                        <p id="profileEmail">user@example.com</p>
+                        <button class="btn-small" id="editProfileBtn">تعديل الملف الشخصي</button>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <button class="menu-item" id="personalInfoBtn">
+                        <i class="fas fa-user"></i>
+                        <span>معلوماتي الشخصية</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item" id="addressesBtn">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>عناويني</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item" id="paymentMethodsBtn">
+                        <i class="fas fa-credit-card"></i>
+                        <span>طرق الدفع</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item" id="ordersBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>طلباتي</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item" id="favoritesBtn">
+                        <i class="fas fa-heart"></i>
+                        <span>المفضلة</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item" id="helpBtn">
+                        <i class="fas fa-question-circle"></i>
+                        <span>المساعدة والدعم</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="menu-item logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الفلاتر -->
+    <div class="filter-modal" id="filterModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeFilterModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>فلترة المنتجات</h3>
+            </div>
+            <div class="modal-body">
+                <div class="filter-section">
+                    <h4>الفئة</h4>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" checked>
+                            <span>إلكترونيات</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>أزياء</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>منزل</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>جمال</span>
+                        </label>
+
+                        <!-- إضافات الفئات في الفلتر -->
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>حيوانات</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>محلات</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>كتب</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>سيارات</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>دراجات نارية</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox">
+                            <span>تطبيقات</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>السعر</h4>
+                    <div class="price-range">
+                        <div class="range-inputs">
+                            <input type="number" placeholder="الحد الأدنى" value="0">
+                            <span>-</span>
+                            <input type="number" placeholder="الحد الأعلى" value="1000">
+                        </div>
+                        <div class="range-slider">
+                            <div class="slider-track">
+                                <div class="slider-range"></div>
+                            </div>
+                            <div class="slider-thumb min"></div>
+                            <div class="slider-thumb max"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>التقييم</h4>
+                    <div class="rating-filter">
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="4">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span>فما فوق</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="3">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span>فما فوق</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn-secondary" id="resetFiltersBtn">إعادة تعيين</button>
+                    <button class="btn-primary" id="applyFiltersBtn">تطبيق الفلاتر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات - نظام الإعدادات الشامل -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeSettingsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>الإعدادات</h3>
+            </div>
+            <div class="modal-body">
+                <!-- تبويب الإعدادات -->
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="profile">الملف الشخصي</button>
+                    <button class="settings-tab" data-tab="merchant">لوحة التاجر</button>
+                    <button class="settings-tab" data-tab="owner">لوحة المالك</button>
+                    <button class="settings-tab" data-tab="info">معلومات التطبيق</button>
+                </div>
+
+                <!-- محتوى الإعدادات -->
+                <div class="settings-content">
+                    <!-- تبويب الملف الشخصي -->
+                    <div class="settings-panel active" id="profilePanel">
+                        <div class="settings-section">
+                            <h4>📝 المعلومات الشخصية</h4>
+                            <div class="form-group">
+                                <label>📞 رقم الهاتف</label>
+                                <input type="tel" id="profilePhone" class="form-input" placeholder="أدخل رقم الهاتف" required>
+                            </div>
+                            <div class="form-group">
+                                <label>👤 الاسم الكامل</label>
+                                <input type="text" id="profileFullName" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                            </div>
+                            <div class="form-group">
+                                <label>📧 البريد الإلكتروني</label>
+                                <input type="email" id="profileEmailInput" class="form-input" placeholder="أدخل بريدك الإلكتروني" required>
+                            </div>
+                            <button class="btn-primary full-width" id="saveProfileBtn">
+                                <i class="fas fa-save"></i> حفظ المعلومات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- تبويب لوحة التاجر -->
+                    <div class="settings-panel" id="merchantPanel">
+                        <div class="settings-section">
+                            <div class="merchant-request-section">
+                                <h4>🏪 تقديم طلب انضمام كتاجر</h4>
+                                <div class="form-group">
+                                    <label>📞 رقم هاتف التاجر</label>
+                                    <input type="tel" id="merchantPhone" class="form-input" placeholder="رقم هاتف التاجر">
+                                </div>
+                                <div class="form-group">
+                                    <label>🏪 اسم المتجر</label>
+                                    <input type="text" id="storeName" class="form-input" placeholder="اسم المتجر كما سيظهر في المنصة">
+                                </div>
+                                <div class="form-group">
+                                    <label>📧 بريد المتجر</label>
+                                    <input type="email" id="storeEmail" class="form-input" placeholder="بريد المتجر الرسمي">
+                                </div>
+                                <div class="form-group">
+                                    <label>🛠️ مجال العمل</label>
+                                    <select id="businessField" class="form-input">
+                                        <option value="">اختر مجال العمل</option>
+                                        <option value="electronics">إلكترونيات</option>
+                                        <option value="fashion">ملابس وأزياء</option>
+                                        <option value="home">منزل وأثاث</option>
+                                        <option value="beauty">جمال ومستحضرات</option>
+                                        <option value="sports">رياضة ولياقة</option>
+                                        <option value="food">طعام ومشروبات</option>
+                                        <option value="toys">ألعاب وهدايا</option>
+
+                                        <!-- خيارات جديدة لمجال التاجر -->
+                                        <option value="pets">حيوانات</option>
+                                        <option value="shops">محلات</option>
+                                        <option value="books">كتب</option>
+                                        <option value="cars">سيارات</option>
+                                        <option value="motorcycles">دراجات نارية</option>
+                                        <option value="apps">تطبيقات</option>
+
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="merchant-status">
+                                    <h5>حالة الطلب:</h5>
+                                    <div class="status-item">
+                                        <span class="status-badge pending">⏳ قيد الانتظار</span>
+                                        <span class="status-text">تحت المراجعة</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn-primary full-width" id="submitMerchantBtn">
+                                    <i class="fas fa-paper-plane"></i> تقديم طلب العمل
+                                </button>
+                            </div>
+                            
+                            <div class="merchant-products" style="display: none;">
+                                <h5>📦 إدارة منتجاتي</h5>
+                                <button class="btn-primary full-width" id="merchantAddProductBtn">
+                                    <i class="fas fa-plus"></i> إضافة منتج جديد
+                                </button>
+                                <div class="merchant-product-list">
+                                    <!-- المنتجات ستضاف هنا -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب لوحة المالك -->
+                    <div class="settings-panel" id="ownerPanel">
+                        <div class="settings-section">
+                            <h4>👑 لوحة المالك</h4>
+                            <div class="owner-login">
+                                <div class="form-group">
+                                    <label>🔐 كلمة المرور</label>
+                                    <input type="password" id="ownerPassword" class="form-input" placeholder="أدخل كلمة مرور لوحة المالك">
+                                </div>
+                                <button class="btn-primary full-width" id="loginOwnerBtn">
+                                    <i class="fas fa-lock"></i> دخول لوحة المالك
+                                </button>
+                            </div>
+                            
+                            <div class="owner-panels" style="display: none;">
+                                <!-- إدارة طلبيات العمل -->
+                                <div class="owner-section">
+                                    <h5>🗂️ إدارة طلبيات انضمام التجار</h5>
+                                    <div class="merchant-requests">
+                                        <div class="request-item">
+                                            <div class="request-info">
+                                                <h6>متجر الأزياء الراقية</h6>
+                                                <p>مجال: أزياء وملابس</p>
+                                                <p>تاريخ: 15/10/2025</p>
+                                                <p>الحالة: <span class="status pending">قيد الانتظار</span></p>
+                                            </div>
+                                            <div class="request-actions">
+                                                <button class="btn-success btn-small" data-action="accept">
+                                                    <i class="fas fa-check"></i> قبول
+                                                </button>
+                                                <button class="btn-danger btn-small" data-action="reject">
+                                                    <i class="fas fa-times"></i> رفض
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- إدارة منتجات التجار -->
+                                <div class="owner-section">
+                                    <h5>📊 إدارة منتجات التجار</h5>
+                                    <div class="merchant-stats">
+                                        <div class="stat-card">
+                                            <h6>عدد المتاجر</h6>
+                                            <span class="stat-number">25</span>
+                                        </div>
+                                        <div class="stat-card">
+                                            <h6>إجمالي المنتجات</h6>
+                                            <span class="stat-number">1,250</span>
+                                        </div>
+                                        <div class="stat-card">
+                                            <h6>المبيعات</h6>
+                                            <span class="stat-number">45,000 ريال</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary full-width" id="viewMerchantProductsBtn">
+                                        <i class="fas fa-eye"></i> عرض منتجات التجار
+                                    </button>
+                                </div>
+
+                                <!-- إدارة منتجاتي -->
+                                <div class="owner-section">
+                                    <h5>🎁 إدارة منتجاتي</h5>
+                                    <button class="btn-primary full-width" id="addProductBtn">
+                                        <i class="fas fa-plus"></i> إضافة منتج جديد
+                                    </button>
+                                    <div class="product-management">
+                                        <div class="product-item">
+                                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=60&h=60&fit=crop" alt="منتج">
+                                            <div class="product-details">
+                                                <h6>هاتف ذكي</h6>
+                                                <p>السعر: 2500 ريال</p>
+                                                <p>الكمية: 10</p>
+                                            </div>
+                                            <div class="product-actions">
+                                                <button class="btn-small" data-action="edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn-small btn-danger" data-action="delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب معلومات التطبيق -->
+                    <div class="settings-panel" id="infoPanel">
+                        <div class="settings-section">
+                            <h4>ℹ️ معلومات التطبيق</h4>
+                            
+                            <div class="app-info">
+                                <div class="info-item">
+                                    <i class="fas fa-info-circle"></i>
+                                    <div>
+                                        <h6>وصف التطبيق</h6>
+                                        <p>سوقنا هو منصة التسوق العربية الأولى التي تتيح للمستخدمين شراء المنتجات من أفضل التجار مع خدمة توصيل سريعة وآمنة.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <i class="fas fa-book"></i>
+                                    <div>
+                                        <h6>كيفية الاستخدام</h6>
+                                        <ol>
+                                            <li>تسجيل الدخول أو إنشاء حساب جديد</li>
+                                            <li>تصفح المنتجات والفئات</li>
+                                            <li>إضافة المنتجات إلى السلة</li>
+                                            <li>إتمام الطلب عبر الواتساب</li>
+                                            <li>متابعة حالة الطلب</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <i class="fas fa-question-circle"></i>
+                                    <div>
+                                        <h6>الأسئلة الشائعة</h6>
+                                        <ul>
+                                            <li>كيف أقوم بالطلب؟</li>
+                                            <li>ما هي طرق الدفع المتاحة؟</li>
+                                            <li>كم يستغرق وقت التوصيل؟</li>
+                                            <li>كيف أقوم بالإرجاع؟</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة المنتج للمالك -->
+    <div class="add-product-modal" id="addProductModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeAddProductModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>إضافة منتج جديد</h3>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label>📛 اسم المنتج</label>
+                        <input type="text" id="productName" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📁 نوع المنتج</label>
+                        <select id="productCategory" class="form-input" required>
+                            <option value="">اختر نوع المنتج</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="fashion">أزياء</option>
+                            <option value="home">منزل</option>
+                            <option value="beauty">جمال</option>
+                            <option value="sports">رياضة</option>
+                            <option value="food">طعام</option>
+                            <option value="toys">ألعاب</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 الوصف التفصيلي</label>
+                        <textarea id="productDescription" class="form-input" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📦 الكمية</label>
+                            <input type="number" id="productQuantity" class="form-input" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>💰 السعر</label>
+                            <input type="number" id="productPrice" class="form-input" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🎯 التخفيض (اختياري)</label>
+                        <input type="number" id="productDiscount" class="form-input" min="0" max="100" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🎨 الألوان المتاحة</label>
+                        <div class="color-picker-container">
+                            <input type="color" id="productColorPicker" class="color-picker">
+                            <button type="button" id="addColorBtn" class="btn-small">إضافة لون</button>
+                        </div>
+                        <div id="selectedColors" class="selected-colors"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🖼️ صور المنتج</label>
+                        <div class="image-upload-container">
+                            <input type="file" id="productImages" accept="image/*" multiple>
+                            <div class="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>انقر لرفع الصور أو اسحبها هنا</p>
+                                <small>يمكنك رفع حتى 8 صور (JPG, PNG)</small>
+                            </div>
+                        </div>
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary full-width">
+                        <i class="fas fa-paper-plane"></i> نشر المنتج
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة المنتج للتاجر -->
+    <div class="add-product-modal" id="merchantAddProductModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeMerchantAddProductModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>إضافة منتج جديد</h3>
+            </div>
+            <div class="modal-body">
+                <form id="merchantAddProductForm">
+                    <div class="form-group">
+                        <label>📛 اسم المنتج</label>
+                        <input type="text" id="merchantProductName" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📁 نوع المنتج</label>
+                        <select id="merchantProductCategory" class="form-input" required>
+                            <option value="">اختر نوع المنتج</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="fashion">أزياء</option>
+                            <option value="home">منزل</option>
+                            <option value="beauty">جمال</option>
+                            <option value="sports">رياضة</option>
+                            <option value="food">طعام</option>
+                            <option value="toys">ألعاب</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📝 الوصف التفصيلي</label>
+                        <textarea id="merchantProductDescription" class="form-input" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📦 الكمية</label>
+                            <input type="number" id="merchantProductQuantity" class="form-input" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>💰 السعر</label>
+                            <input type="number" id="merchantProductPrice" class="form-input" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🎯 التخفيض (اختياري)</label>
+                        <input type="number" id="merchantProductDiscount" class="form-input" min="0" max="100" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🎨 الألوان المتاحة</label>
+                        <div class="color-picker-container">
+                            <input type="color" id="merchantProductColorPicker" class="color-picker">
+                            <button type="button" id="merchantAddColorBtn" class="btn-small">إضافة لون</button>
+                        </div>
+                        <div id="merchantSelectedColors" class="selected-colors"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🖼️ صور المنتج</label>
+                        <div class="image-upload-container">
+                            <input type="file" id="merchantProductImages" accept="image/*" multiple>
+                            <div class="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>انقر لرفع الصور أو اسحبها هنا</p>
+                                <small>يمكنك رفع حتى 8 صور (JPG, PNG)</small>
+                            </div>
+                        </div>
+                        <div id="merchantImagePreview" class="image-preview"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">
+                        <i class="fas fa-paper-plane"></i> نشر المنتج
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات العائمة -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- نافذة الشروط والأحكام -->
+    <div id="termsModal" style="display:none;">
+        <div class="container">
+            <div class="phone">
+                <div class="header">الشروط والأحكام</div>
+
+                <div class="scroll-box">
+                    <h3>⚖️ شروط وأحكام استخدام الموقع الإلكتروني للبيع والشراء</h3>
+
+                    <section>
+                        <h4>1. قبول الشروط</h4>
+                        <p>باستخدامك هذا الموقع أو تسجيلك فيه، فإنك تقرّ وتوافق على الالتزام بهذه الشروط والأحكام وسياسة الخصوصية واللوائح الأخرى ذات الصلة. إذا كنت لا توافق على أي بند من هذه الشروط، يرجى عدم استخدام الموقع.</p>
+                    </section>
+
+                    <section>
+                        <h4>2. الأهلية</h4>
+                        <p>يجب أن يكون المستخدم 18 سنة فما فوق أو أن يستخدم الموقع بموافقة ولي الأمر. يتحمل المستخدم مسؤولية التأكد من أهليته لاستخدام الخدمات.</p>
+                    </section>
+
+                    <section>
+                        <h4>3. إنشاء الحساب</h4>
+                        <p>عند إنشاء حساب، يجب تقديم معلومات صحيحة وكاملة. أنت مسؤول عن سرية بيانات الدخول وأي نشاط يحدث عبر حسابك. يحق للموقع تعليق أو إغلاق الحسابات التي تنتهك الشروط.</p>
+                    </section>
+
+                    <section>
+                        <h4>4. الاستخدام المقبول</h4>
+                        <p>يحظر استخدام الموقع لأي أغراض مخالفة للقانون أو تضر بالموقع أو المستخدمين الآخرين. يمنع نشر مواد احتيالية أو مضللة أو تحريضية.</p>
+                    </section>
+
+                    <section>
+                        <h4>5. المحتوى والمنتجات</h4>
+                        <p>المستخدمون مسؤولون عن المواد التي ينشرونها أو يعرضونها للبيع. يحق للموقع حذف أي محتوى يخالف القوانين أو سياسات المنصة دون تبليغ مسبق.</p>
+                    </section>
+
+                    <section>
+                        <h4>6. الخصوصية وحماية البيانات</h4>
+                        <p>نلتزم بحماية بياناتك وفق سياسة الخصوصية المنشورة. بجانب ذلك، قد نستخدم بياناتك لتحسين الخدمات وإرسال إشعارات متعلقة بحسابك وعمليات الشراء.</p>
+                    </section>
+
+                    <section>
+                        <h4>7. عمليات الدفع</h4>
+                        <p>عند إجراء عمليات شراء، يلتزم المستخدم بتقديم بيانات صحيحة لوسائل الدفع. الموقع يبذل جهده لتوفير وسائل دفع آمنة لكنه لا يتحمل مسؤولية عمليات الدفع الخارجية أو الاحتيال الناتج عن الاستخدام غير المشروع لبيانات الدفع.</p>
+                    </section>
+
+                    <section>
+                        <h4>8. الشحن والتوصيل</h4>
+                        <p>تختلف مواعيد الشحن حسب البائع ومكان التوصيل. أي تأخير ناتج عن شركة الشحن أو ظروف خارجة عن إرادة الموقع لا يتحمل الموقع تبعاته، لكن سنعمل على مساعدة الأطراف المعنية عند توفر معلومات.</p>
+                    </section>
+
+                    <section>
+                        <h4>9. الإرجاع والاستبدال والاسترداد</h4>
+                        <p>تتبع عمليات الإرجاع سياسة البائع، وقد يقدم الموقع إرشادات أو وسيطة عند الحاجة. استرداد المدفوعات يخضع لشروط بوابة الدفع وسياسة البائع والقوانين المحلية.</p>
+                    </section>
+
+                    <section>
+                        <h4>10. المحتوى المحظور</h4>
+                        <p>يحظر عرض أو بيع: المواد غير القانونية، المواد الخطرة، السلع المقلّدة، المحتويات التي تنتهك حقوق الملكية الفكرية، والمحتويات الفاحشة أو المسيئة. أي مخالفة ستؤدي إلى إزالة المحتوى واتخاذ إجراءات ضد الحساب.</p>
+                    </section>
+
+                    <section>
+                        <h4>11. المسؤولية وحدودها</h4>
+                        <p>يقدم الموقع المنصة لربط البائعين بالمشترين ولا يضمن دقة أو موثوقية كل محتوى منشور من المستخدمين. باستثناء الحالات التي ينص عليها القانون، لا يتحمل الموقع أية مسؤولية عن خسائر مباشرة أو غير مباشرة تنشأ عن استخدام الخدمة.</p>
+                    </section>
+
+                    <section>
+                        <h4>12. التعويض</h4>
+                        <p>يوافق المستخدم على تعويض الموقع وموظفيه ووكلائه عن أي مطالبات أو خسائر أو أضرار تنتج عن انتهاك المستخدم لهذه الشروط أو استخدامه الخاطئ للخدمات.</p>
+                    </section>
+
+                    <section>
+                        <h4>13. حقوق الملكية الفكرية</h4>
+                        <p>جميع محتويات الموقع (نصوص، صور، شعارات، تصميمات) محمية بموجب حقوق الملكية الفكرية. لا يجوز استخدام أي محتوى من الموقع دون إذن خطي مسبق.</p>
+                    </section>
+
+                    <section>
+                        <h4>14. القانون المعمول به والاختصاص القضائي</h4>
+                        <p>تخضع هذه الشروط وتُفسر وفقاً لقوانين المملكة العربية السعودية، ويكون للجهات القضائية المختصة الحق في الفصل في أي نزاع ينشأ بين الأطراف ضمن حدود القانون.</p>
+                    </section>
+
+                    <section>
+                        <h4>ختام</h4>
+                        <p>بالضغط على زر "أوافق على الشروط" أنت توافق صراحةً وبشكل لا رجعة فيه على الالتزام بهذه البنود كاملة. إذا لم توافق، لن تتمكن من استكمال التسجيل أو استخدام بعض خدمات الموقع.</p>
+                    </section>
+                </div>
+
+                <div class="footer">
+                    <button id="acceptTermsBtn">أوافق على الشروط</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
